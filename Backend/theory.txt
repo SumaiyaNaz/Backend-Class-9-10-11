@@ -1,0 +1,102 @@
+MVC ---> (Model view controller) its architecture of the software
+Model ---> data kya lena hy , kesy lena hy , etc , logic/struture means data kesa hoga wo logic bataein
+View ---> data show kesy karwana hy , user interface e.g react sy kesy interface show kar wana hy
+Controller ---> data handle karna , input / data processing , it has functions , user ki request or data handle karna
+
+Structure of backend project :
+* One is main folder in which there are six main things
+
+* src folder
+* .env file
+* .gitignore file
+* package-lock.json file
+* package.json file
+* node_modules
+
+* In src folder there are four folders and one file
+
+* Config folder (having all configuration like database connection , etc)
+* Models folder (having all schemas like userschema , etc)
+* Controller folder (having all functions to controll data)
+* Routes folder (having all routes/paths/end points/api paths)
+* index.js file
+
+Authentication ---> means ap authentic hein register hein
+
+Authorization ---> means ap authentic hein lykin ab ka role student hy to ap teacher ka role access nahi kar sakty q ky ap authorize nahi hein
+
+JWT ---> (Json web token) its a package that generates tokens , that token usually store in website > inspect > application > cookies > value/token
+e.g: as server is stateless so it dont remember things means if you login it forgot so it generates oken and every time you come you have to show token and through the token it remembers that you are login like you are a student of SMIT and you are enroll but campus manager dont know who you are so you get ID card (token) from SMIT and hrough that token campus manager will remember that you are a student
+npm i jsonwebtoken
+--->Go to npm website and search jsonwebtoken and below you got all the information that how to use the package
+
+//import jsonwebtoken
+var jwt = require('jsonwebtoken');
+
+//method 1
+//.sign means token generate / assign karo
+//.sign funcction that two parameters first is info you want to add in token { foo: 'bar' } like id , role , etc means options from personal info and second is private/secret key that will be add in every token (shhhhh) and that key we keep in env file and these two parameters combine to make token
+var token = jwt.sign({ foo: 'bar' }, 'shhhhh');
+
+//method 1
+//.sign can take for parameters , first is personal info , second is privateKey , third is algorithm on which token will be generated means jis algorithm par token bany ga and the fourth one is function that has two parameters error and toke
+//iat means inserted at / created at
+jwt.sign({ foo: 'bar' , iat: Math.floor(Date.now() / 1000) - 30 }, privateKey, { algorithm: 'RS256' }, function(err, token) {
+  console.log(token);
+});
+
+
+// verify a token 
+jwt.verify(token, 'shhhhh', function(err, decoded) {
+  console.log(decoded.foo) // bar
+});
+
+You can check a token that how its made or through which proprties it made so go to josnwebtoken website and write your token and on the right side in decoded payload you will see all the propties name with their values but you cant see the private key as it dont show 
+
+Two ways to check token in postman:
+1. authoization ---> select Bearer token ---> paste token
+2. header ---> authoization ---> value paste token
+
+Morgon ---> The morgan package is a popular HTTP request logger middleware for Node.js applications, primarily used 
+with frameworks like Express. It automatically generates logs for every incoming request, capturing critical
+details such as the HTTP method, URL, status code, and response time.
+
+Token ---> use for authorization (limit of role) , and usually save in application > cookies , we usually dont store token in database as we can set epiration time in backend that we automatically expire token after that time form the database
+In login controller function we can add a property 'expires in' to expire token
+
+Cookie-parser ---> package and middleware to store token in cookies in frontend as backend is stateless so it dont remember anything thats y we stoe token and when every time user comes backend remembers it form token
+npm i cookie-parser;
+
+Bcrypt ---> package to convert plain password into encrypted form , plain password ko hash format mein convert karta hy , kabhi bhi plain password nahi dekha ta bus compare karta hy
+npm i bcrypt;
+saltRounds ranges are 10 , 11 , 12 , means how much energy should use to encrypt password , means password ko decode karny ka tarika , 12 is used for highly secure applications
+plain password means user password without encrypt/decoded
+
+//use for hash
+bcrypt.hash(myPlaintextPassword, saltRounds, function(err, hash) {
+    // Store hash in your password DB.
+});
+
+//use for compare hash password with plain password
+bcrypt.compare(myPlaintextPassword, hash, function(err, result) {
+    // result == true
+});
+
+Admin / user role base :
+1. if there are multiple admins then create a schema for admin
+2. if there is only one user then add role in usr schema
+
+Axios ---> Axios is a popular, promise-based JavaScript library used in frontend development to make HTTP requests (like GET, POST, PUT, and DELETE) to interact with backend APIs. It works natively in web browsers and simplifies the process of data fetching and asynchronous communication compared to the browser's built-in Fetch API.
+Axios ---> a package to install in frontend for calling api , makes api calling easy
+Make a folder name as service , api , calling , config in frontend and make a service.js file
+Website is axios.rest and go to adapters options to see how to create axios
+npm i axios
+
+CORS ---> Cross-Origin Resource Sharing (CORS) is a browser security mechanism that allows a web page to request and access resources from a different domain than the one that served the page. By default, web browsers enforce a Same-Origin Policy, but CORS safely relaxes this rule using specific HTTP headers
+CORS ---> package for backend , its like a middleware that allow origin means backend sy frontend mein data pass hoga ya frontend sy data backend mein ay ga
+its used to communicate between frontend and backend , jab frontend sy request ati hy backend block karrta hy , ye package backend ko request block karny sy rokta hy
+write cors function in index.js
+npm i cors
+
+
+Folder structure of backend , JWT , Cookie-parser , Bcrypt , Axios , CORS
